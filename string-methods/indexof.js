@@ -8,6 +8,7 @@ const searchterm = "dog"
 let firstoccour = `The index of first ${searchterm} is ${paragraph.indexOf(searchterm)}`;
 let secondoccour = `The index of second ${searchterm} is ${paragraph.indexOf(searchterm, paragraph.indexOf(searchterm) + 1)}`;
 
+
 console.log(firstoccour)
 console.log(secondoccour)
 

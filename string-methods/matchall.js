@@ -60,3 +60,5 @@ console.log(links);
   { text: 'GitHub', url: 'https://github.com' }
 ]
 */
+
+const newDate = new Date(2025, 1, 23, 5, 3, 45)
