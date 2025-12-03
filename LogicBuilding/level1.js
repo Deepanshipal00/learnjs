@@ -246,4 +246,86 @@ function numLargestIn3(num1, num2, num3){
 
 }
 
-console.log(numLargestIn3(3, 4, 5));
+// console.log(numLargestIn3(3, 4, 5));
+
+// Take a temperature value and print "cold", "warm", or "hot" using range condition
+
+function checkTemperature(val){
+    // validation
+    if(!Number.isFinite(val)){
+        return "Invalid input: please provide valid number."; 
+    }
+
+    // check
+    if(val <= 10) return `Temperature is cold.`;
+    if(val < 30) return `Temperature is warm.`;
+    return `Temperature is hot.`
+
+    //or
+    // if(val > 10 && val < 30) return `Temperature is warm`
+}
+
+// console.log(checkTemperature(15));
+
+// Take a character and check if it's a vowel or consonant
+
+function checkCharacterType(input){
+    //validation
+
+    if(typeof input !== 'string' || input.trim().length ===  0 || input.trim().length > 1){
+        return "Invalid input: please provide valid character."; 
+    }
+
+    const char = input.toLowerCase();
+
+    // check
+
+    if(char === 'a' || char === 'e' || char === 'i' || char === 'o' || char === 'u'){
+        return `${char} is a vowel.`
+    }
+    return `${char} is a consonant.`
+
+}
+
+// console.log(checkCharacterType(""))
+
+// Another way to write
+
+function checkAlphabetType(input){
+    if(typeof input !== 'string'){
+        return "Invalid input: please provide valid character."; 
+    }
+
+    const char = input.trim().toLowerCase();
+
+    // length validation
+
+    if(char.length !== 1) return "Invalid input: please provide valid character."; 
+
+    // alphabet check
+
+    if(!/[a-z]/.test(char)) return "Invalid input: please provide an alphabetic character.";
+
+    const vowel = ["a", "e", "i", "o", "u"];
+
+    return vowel.includes(char) ? `"${char}" is vowel.` : `"${char}" is consonant.`;
+}
+
+// console.log(checkAlphabetType('i'));
+
+// Take a character and check whether it's uppercase, lowercase, a digit or a special character
+
+function checkCharType(input){
+    if (typeof input !== "string" || input.length !== 1) {
+        return "Invalid input: please provide a single character string.";
+    }
+
+    if(/[a-z]/.test(input)) return `${input} is a lowercase character.`;
+    if(/[A-Z]/.test(input)) return `${input} is an uppercase character.`;
+    if(/[0-9]/.test(input)) return `${input} is a digit`;
+    return `${input} is a special character.`;
+
+}
+
+console.log(checkCharType("1"));
+
