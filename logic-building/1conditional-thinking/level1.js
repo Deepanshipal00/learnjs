@@ -133,3 +133,102 @@ console.log(largerofThree(4, 3, 4))
 
 // Take a temperature value and print “Cold”, “Warm”, or “Hot” using range conditions.
 
+/*
+validate the value as integer
+if val <= 10 it means cold, if val <= 30 it means warm, else hot
+*/
+
+function temperature(val){
+    if(!Number.isInteger(val)){
+        return "Invalid input: please give a valid"
+    }
+
+    if(val <= 10) return "Cold"
+    if(val <= 30) return "Warm"
+    return "Hot"
+}
+
+// Take a character and check if it’s a vowel or consonant.
+
+/*
+input char provided - need to check whether it's string or different datatype
+trim and lowercase the char 
+length of the char must be 1
+check its an alphabet
+create an array of elements that have vowels inside and check it with the include method
+true - vowel | false - consonent
+*/
+
+function isVowelOrConsonant(input){
+    if(typeof input !== "string") return "Invalid input: please provide a string character"
+    
+    const char = input.trim().toLowerCase();
+
+    if(char.length !== 1) return "Please provide a single character"
+    if (!/[a-z]/.test(char)) return "Please provide an alphabet character"
+
+    const vowels = ["a", "e", "i", "o", "u"]
+
+    return vowels.includes(char) ? "Vowel" : "Consonant"
+
+}
+
+// Take a character and check whether it’s uppercase, lowercase, a digit, or a special character. 
+/*
+Validate string
+charcter length must be 1
+check uppercase char
+check lowercase char
+check digit
+check speacial char
+*/
+
+function checkCharType(input){
+    if(typeof input !== "string" || input.length !== 1){
+        return "Invalid input: please provide a single character"
+    }
+
+    if (/[a-z]/.test(input)) return "Lowercase character"
+    if (/[A-Z]/.test(input)) return "Uppercase character"
+    if(/[0-9]/.test(input)) return "Digit"
+    return "Special Character"
+}
+
+// Nested If & Multiple Conditions 
+
+// 1. Take three sides and check if they form a valid triangle.
+
+/*
+check all the side are integers
+apply conditions - side1 + side2 > side3 && side2 + side3 > side1 && side1 + side3 > side2
+true - Triangle is valid | False - Triangle is not valid
+*/
+
+function isValidTriangle(side1, side2, side3){
+    if(!Number.isFinite(side1) || !Number.isFinite(side2) || !Number.isFinite(side3)){
+        return "Invalid input: please provide valid side lengths"
+    }
+
+    return (side1 + side2 > side3 && side1 + side3 > side2 && side2 + side3 > side1)
+    ? "Valid Triangle" : "Invalid Triangle"
+}
+
+// If the sides form a valid triangle, determine whether it is equilateral, isosceles, or scalene.
+
+function checkTriangleType(side1, side2, side3){
+    if(!Number.isFinite(side1) || !Number.isFinite(side2) || !Number.isFinite(side3)){
+        return "Invalid input: please provide valid side lengths"
+    }
+
+    const validTriangle = (side1 + side2 > side3 && side1 + side3 > side2 && side2 + side3 > side1)
+
+    if(validTriangle){
+        if(side1 === side2 && side2 === side3) return "Equilateral Triangle"
+        if(side1 === side2 || side1 === side3 || side3 === side2) return "Isosceles Triangle"
+        else "Scalane Triangle"
+    }
+}
+
+// Take marks (0–100) and print the corresponding grade (A/B/C/D/F). 
+
+
