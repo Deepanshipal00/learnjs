@@ -120,12 +120,12 @@ function largerofThree(num1, num2, num3) {
 
     if (num1 === num2 && num2 === num3) return "All numbers are equal"
 
-    if (num1 > num2){ 
-            return num1 > num3 ? `${ num1 } is larger`: `${ num3 } is larger`; 
-        } 
-        else{ 
-            return num2 > num3 ? `${ num2 } is larger` : `${ num3 } is larger`; 
-        }
+    if (num1 > num2) {
+        return num1 > num3 ? `${num1} is larger` : `${num3} is larger`;
+    }
+    else {
+        return num2 > num3 ? `${num2} is larger` : `${num3} is larger`;
+    }
 }
 
 console.log(largerofThree(4, 3, 4))
@@ -138,13 +138,13 @@ validate the value as integer
 if val <= 10 it means cold, if val <= 30 it means warm, else hot
 */
 
-function temperature(val){
-    if(!Number.isInteger(val)){
+function temperature(val) {
+    if (!Number.isInteger(val)) {
         return "Invalid input: please give a valid"
     }
 
-    if(val <= 10) return "Cold"
-    if(val <= 30) return "Warm"
+    if (val <= 10) return "Cold"
+    if (val <= 30) return "Warm"
     return "Hot"
 }
 
@@ -159,12 +159,12 @@ create an array of elements that have vowels inside and check it with the includ
 true - vowel | false - consonent
 */
 
-function isVowelOrConsonant(input){
-    if(typeof input !== "string") return "Invalid input: please provide a string character"
-    
+function isVowelOrConsonant(input) {
+    if (typeof input !== "string") return "Invalid input: please provide a string character"
+
     const char = input.trim().toLowerCase();
 
-    if(char.length !== 1) return "Please provide a single character"
+    if (char.length !== 1) return "Please provide a single character"
     if (!/[a-z]/.test(char)) return "Please provide an alphabet character"
 
     const vowels = ["a", "e", "i", "o", "u"]
@@ -183,14 +183,14 @@ check digit
 check speacial char
 */
 
-function checkCharType(input){
-    if(typeof input !== "string" || input.length !== 1){
+function checkCharType(input) {
+    if (typeof input !== "string" || input.length !== 1) {
         return "Invalid input: please provide a single character"
     }
 
     if (/[a-z]/.test(input)) return "Lowercase character"
     if (/[A-Z]/.test(input)) return "Uppercase character"
-    if(/[0-9]/.test(input)) return "Digit"
+    if (/[0-9]/.test(input)) return "Digit"
     return "Special Character"
 }
 
@@ -204,31 +204,181 @@ apply conditions - side1 + side2 > side3 && side2 + side3 > side1 && side1 + sid
 true - Triangle is valid | False - Triangle is not valid
 */
 
-function isValidTriangle(side1, side2, side3){
-    if(!Number.isFinite(side1) || !Number.isFinite(side2) || !Number.isFinite(side3)){
+function isValidTriangle(side1, side2, side3) {
+    if (!Number.isFinite(side1) || !Number.isFinite(side2) || !Number.isFinite(side3)) {
         return "Invalid input: please provide valid side lengths"
     }
 
     return (side1 + side2 > side3 && side1 + side3 > side2 && side2 + side3 > side1)
-    ? "Valid Triangle" : "Invalid Triangle"
+        ? "Valid Triangle" : "Invalid Triangle"
 }
 
 // If the sides form a valid triangle, determine whether it is equilateral, isosceles, or scalene.
 
-function checkTriangleType(side1, side2, side3){
-    if(!Number.isFinite(side1) || !Number.isFinite(side2) || !Number.isFinite(side3)){
+function checkTriangleType(side1, side2, side3) {
+    if (!Number.isFinite(side1) || !Number.isFinite(side2) || !Number.isFinite(side3)) {
         return "Invalid input: please provide valid side lengths"
     }
 
     const validTriangle = (side1 + side2 > side3 && side1 + side3 > side2 && side2 + side3 > side1)
 
-    if(validTriangle){
-        if(side1 === side2 && side2 === side3) return "Equilateral Triangle"
-        if(side1 === side2 || side1 === side3 || side3 === side2) return "Isosceles Triangle"
-        else "Scalane Triangle"
+    if (validTriangle) {
+        if (side1 === side2 && side2 === side3) return "Equilateral Triangle"
+        if (side1 === side2 || side1 === side3 || side3 === side2) return "Isosceles Triangle"
+        return "Scalene Triangle"
     }
 }
 
 // Take marks (0–100) and print the corresponding grade (A/B/C/D/F). 
 
+/*
+take the input as num
+validate that num as an integer, number should not be less than zero or greater than 100
+num >= 85 - A, num >= 70 - B num >= 55 - C, num >= 40 - D, else F
+*/
 
+function marksGrade(marks) {
+    if (!Number.isInteger(marks) || marks < 0 || marks > 100) {
+        return "Invalid input: please give valid marks"
+    }
+
+    if (marks >= 85) return "A"
+    if (marks >= 70) return "B"
+    if (marks >= 55) return "C"
+    if (marks >= 40) return "D"
+    else return "F"
+}
+
+// Check if one of two given numbers is a multiple of the other.
+
+/*
+take two input as number
+validate them as integers
+if a % b == 0 - a is multiple of b
+if b % a == 0 - b is multiple of a
+else they are not multiple of each other
+ */
+
+function isNumsAreMultiple(a, b) {
+    if (!Number.isInteger(a) || !Number.isInteger(b)) {
+        return "Invalid Input"
+    }
+
+    if (a % b === 0) return `${a} is multiple of ${b}`
+    if (b % a === 0) return `${b} is multiple of ${a}`
+    return "Given numbers are not multiple of each other"
+}
+
+// Take the hour of the day (0–23) and print “Good Morning”, “Good Afternoon”, “Good Evening”, or “Good Night”
+
+/*
+take input as time - validate as integer and input < 0 or input > 23 
+4 - 12 morning
+13 - 17 afternoon
+18 - 20 evening
+20 - 23 night
+*/
+
+function greetTime(time) {
+    if (!Number.isInteger(time)) return "Invalid input"
+    if (time < 0 || time > 23) return "Time must be in between 0 to 23"
+
+    if (time >= 4 && time <= 12)
+        return "Good Morning"
+
+    if (time >= 13 && time <= 17)
+        return "Good Afternoon"
+
+    if (time >= 18 && time <= 20)
+        return "Good Evening"
+
+    return "Good Night"
+}
+
+//  Check voting eligibility for a given age (18+).
+/*
+
+*/
+
+function isEligibleToVote(age) {
+    if (!Number.isInteger(age) || age < 0) return "Invalid Input"
+
+    if (age >= 18) return "Eligible to vote"
+    return "Not eligible to vote"
+}
+
+// Take two numbers and determine whether both are even, both are odd, or one is even and one is odd. 
+/*
+Take two num - validate them as integers
+a % 2 === 0 && b % 2 === 0 - both are even, a % 2 === 0 || b % 2 === 0 - one is even and one is odd else both are odd
+*/
+
+function findEvenAndOdd(a, b) {
+    if (!Number.isInteger(a) || !Number.isInteger(b)) return "Invalid input"
+
+    if (a % 2 === 0 && b % 2 === 0) return "Both are even"
+    if (a % 2 === 0 || b % 2 === 0) return "One is even and one is odd"
+    return "Both are odd"
+}
+
+// Take an alphabet character and check if it lies between ‘a’ and ‘m’ or ‘n’ and ‘z’.
+
+/*
+validate as a string
+lowercase and trim
+char length must be 1
+/[a-m]/.test(char) - char lies between a and m
+/[n-z]/.test(char) - char lies between n and z
+*/
+function checkAlphabetPlacement(input) {
+    if (typeof input !== "string") return "Invalid input"
+
+    const char = input.trim().toLowerCase()
+
+    if (!/[a-z]/.test(char)) return "Invalid alphabet"
+
+    if (char.length !== 1) return "Please provide single alphabet"
+
+    if (/[a-m]/.test(char)) return "Alphabet lies between a and m"
+    return "Alphabet lies between m and z"
+}
+
+// Take a day number (1–7) and print the corresponding day name.
+
+function findDayByNum(num) {
+    if (!Number.isInteger(num)) return "Invalid input"
+    if (num < 1 || num > 7) return "Number must be in between 1 to 7"
+
+    switch (num) {
+        case 1: return "Monday"
+        case 2: return "Tuesday"
+        case 3: return "Wednesday"
+        case 4: return "Thursday"
+        case 5: return "Friday"
+        case 6: return "Saturday"
+        case 7: return "Sunday"
+
+    }
+}
+
+//  Take a month number (1–12) and print the number of days in that month 
+
+function findMonthByNum(num) {
+    if (!Number.isInteger(num)) return "Invalid input"
+    if (num < 1 || num > 12) return "Number must be in between 1 to 12"
+
+    switch (num) {
+        case 1: return "January"
+        case 2: return "February"
+        case 3: return "March"
+        case 4: return "April"
+        case 5: return "May"
+        case 6: return "June"
+        case 7: return "July"
+        case 8: return "August"
+        case 9: return "September"
+        case 10: return "October"
+        case 11: return "November"
+        case 12: return "December"
+    }
+}
