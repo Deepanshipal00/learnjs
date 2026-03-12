@@ -382,3 +382,183 @@ function findMonthByNum(num) {
         case 12: return "December"
     }
 }
+
+
+// Math and Number Logic
+
+// Take a 3-digit number and check if all digits are distinct. 
+/*
+Validate the num as integer, num < 100 || num >> 999 - Invalid, not in three digit
+num1 = num / 100, num2  = (num % 100) /10, num3 = num % 10
+num1 !== num2 && num2 !== num3 && num3 !== num1 if all of them are true - distinct otherwise non distinct
+*/
+
+function isNumDistinct(num){
+    if(!Number.isInteger(num)) return "Invalid input: Give a valid number"
+
+    const number = Math.abs(num)
+
+    if(number < 100 || number > 999) return "Please provide three digit number"
+
+    const num1 = Math.floor(number / 100)
+    const num2 = Math.floor((number % 100) / 10)
+    const num3 = number % 10
+
+    if(num1 !== num2 && num2 !== num3 && num3 !== num1) return "Distinct digits"
+    return "Not distinct digits"
+}
+
+// console.log(isNumDistinct(343))
+
+// Take a 3-digit number and determine if the middle digit is the largest, smallest, or neither.
+
+/*
+Validate the num as integer, num < 100 || num >> 999 - Invalid, not in three digit
+num1 = num / 100, num2  = (num % 100) /10, num3 = num % 10
+if num2 > num1 && num2 > num3 return "Largest"
+if num2 < num1 && num2 < num3 return "Smallest"
+return "Neither Smallest or Largest"
+*/
+
+function compareMiddleDigits(num){
+    if(!Number.isInteger(num)) return "Invalid input: Give a valid number"
+    
+    const number = Math.abs(num)
+
+    if(number < 100 || number > 999) return "Please provide three digit number"
+
+    const num1 = Math.floor(number / 100)
+    const num2 = Math.floor((number % 100) / 10)
+    const num3 = number % 10
+
+    if (num2 > num1 && num2 > num3) return "Largest"
+    if(num2 < num1 &&  num2 < num3) return "Smallest"
+    return "Neither Smallest or Largest"
+}
+
+// Take a 4-digit number and check if the first and last digits are equal. 
+/*
+Validate the num as integer, num < 1000 || num >> 9999 - Invalid, not in four digit
+num1 = num / 1000, num2  = (num % 1000) /100, num3 = ((num % 1000) % 100) / 10 num4 = num % 10
+num1 === num4 return "Equal" return "Not equal"
+*/
+
+function compareFirstLastDigits(num){
+    if(!Number.isInteger(num)) return "Invalid input: Give a valid number"
+    
+    const number = Math.abs(num)
+
+    if(number < 1000 || number > 9999) return "Please provide four digit number"
+
+    const num1 = Math.floor(number / 1000)
+    const num4 = number % 10
+
+    if(num1 === num4) return "Equal"
+    return "Not Equal"
+}
+
+// Check whether a given integer is single-digit, double-digit, or multi-digit
+/*
+Validate num as integer, number < 10 "Single digit", number < 100 - double digit, multi digit
+*/
+
+function findDigitCount(num){
+    if(!Number.isInteger(num)) return "Invalid input: Give a valid number"
+    
+    const number = Math.abs(num)
+
+    if(number < 10) return "Single Digit"
+    if(number < 100) return "Double Digit"
+    return "Multiple Digit"
+}
+
+
+// Check if a number is a multiple of 7 or ends with 7
+
+function isMultipleOrEndsWith7(num){
+    if(!Number.isInteger(num)) return "Invalid input: Give a valid number"
+    
+    const number = Math.abs(num)
+
+    if(number % 7 === 0) return "Multiple of 7"
+    if(number % 10 === 7) return "Ends with 7"
+    return "Number is not related to 7"
+}
+
+// Take coordinates (x, y) and determine which quadrant the point lies in.
+
+/*
+take two coordinates and validate them as integer
+check non zero digit x === 0 || y === 0 - please input non zero numbers
+if(x > 0 && y > 0) "1st Quadrant"
+if(x < 0 && y > 0) "2nd Quadrant"
+if(x < 0 && y < 0) "3rd Quadrant"
+if(x > 0 && y < 0) "4th Quadrant"
+*/
+
+function findQuadrantByCoordinates(x, y){
+    if(!Number.isInteger(x) || !Number.isInteger(y)) return "Invalid Input: please provide valid coordinates"
+    if(x === 0 || y === 0) return "Please give non zero numbers"
+
+    if(x > 0 && y > 0) return "1st Quadrant"
+    if(x < 0 && y > 0) return "2nd Quadrant"
+    if(x < 0 && y < 0) return "3rd Quadrant"
+    if(x > 0 && y < 0) return "4th Quadrant"
+}
+
+// Check if an amount can be evenly divided into 2000, 500, and 100 currency notes.
+
+function isAmountEvenlyDivided(amount){
+    if(!Number.isInteger(amount) || amount <= 0) return "Invalid input: please provide valid amount"
+
+    if(amount % 100 === 0) return "Amount can be evenly divided using 2000, 500, and 100 notes."
+    return "Amount can't be evenly divided using given notes"
+}
+
+// Check if a number lies within the range [100, 999]
+
+function checkNumRange(num){
+    if(!Number.isInteger(num)) return "Invalid Input"
+
+    if(num > 99 && num < 1000) return "Number lies within the range [100, 999]"
+    return "Number does not lie within the range [100, 999]"
+}
+
+
+// Take two angles of a triangle and compute the third angle.
+
+/*
+take two angles - validate as integers , greater than zero
+const angle3 = 180 - (angle1 + angle2)
+return angle3
+*/
+
+function findAngle3(angle1, angle2){
+    if(!Number.isInteger(angle1) || !Number.isInteger(angle2)) return "Invalid input"
+    if(angle1 <= 0 || angle2 <= 0) return "Please provide valid angle"
+
+    const angle3 = 180 - (angle1 + angle2)
+    return angle3
+}
+
+// Check whether a number is a perfect square (look for solution)
+
+function isPerfectSquare(num){
+    if(!Number.isInteger(num) || num < 0) return "Invalid input"
+
+    let left = 1
+    let right = num
+
+    while (left <= right){
+        let mid = Math.floor((left + right) / 2);
+        let square = mid * mid;
+
+        if (square === num) return true;
+        if (square < num) left = mid + 1;
+        else right = mid - 1;
+    }
+
+    return false;
+}
+
+console.log(isPerfectSquare(4))
