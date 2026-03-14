@@ -404,6 +404,8 @@ function isNumDistinct(num){
     const num2 = Math.floor((number % 100) / 10)
     const num3 = number % 10
 
+    if(num1 === num2 && num2 === num3) return "Digits are Equal"
+
     if(num1 !== num2 && num2 !== num3 && num3 !== num1) return "Distinct digits"
     return "Not distinct digits"
 }
@@ -480,6 +482,7 @@ function isMultipleOrEndsWith7(num){
     
     const number = Math.abs(num)
 
+    if(num % 7 === 0 && num % 10 === 7) return "Multiple of 7 and ends with 7"
     if(number % 7 === 0) return "Multiple of 7"
     if(number % 10 === 7) return "Ends with 7"
     return "Number is not related to 7"
@@ -537,6 +540,8 @@ function findAngle3(angle1, angle2){
     if(!Number.isInteger(angle1) || !Number.isInteger(angle2)) return "Invalid input"
     if(angle1 <= 0 || angle2 <= 0) return "Please provide valid angle"
 
+    if(angle1 + angle2 >= 180) return "Invalid triangle"
+
     const angle3 = 180 - (angle1 + angle2)
     return angle3
 }
@@ -562,3 +567,122 @@ function isPerfectSquare(num){
 }
 
 console.log(isPerfectSquare(4))
+
+
+// Logical and compound statements
+
+// Take a character and check if it is a letter, a digit, or neither. 
+
+function isCharLetterDigit(input){
+    if(typeof input !== "string" || input.length !== 1) return "INVALID"
+
+    if (/[a-zA-Z]/.test(input)) return "LETTER"
+    if(/[0-9]/.test(input)) return "DIGIT"
+    return "NEITHER"
+}
+
+// Take a number and print “Fizz” if divisible by 3, “Buzz” if divisible by 5, and “FizzBuzz” if divisible by both. 
+
+function printFizzBuzz(num){
+    if(num % 3 === 0 && num % 5 === 0) return "FIZZBUZZ"
+    if(num % 3 === 0) return "FIZZ"
+    if(num % 5 === 0) return "BUZZ"
+    return num
+}
+
+// Take three numbers and print the median value (neither maximum nor minimum).
+
+/*
+check value equality
+find min and max
+number should not be max and min - median
+*/ 
+
+function findMedianValue(num1, num2, num3){
+    if(num1 === num2 || num2 === num3 || num1 === num3) return "Numbers are Equal: Provide distinct numbers"
+
+   const min = Math.min(num1, num2, num3);
+   const max = Math.max(num1, num2, num3);
+
+   return num1 + num2 + num3 - min - max
+}
+
+// Take 24-hour time (hours and minutes) and print whether it is AM or PM.
+/*
+hours and minutes (24 hour time) - take an input
+
+*/
+
+function getMeridian(hours, min){
+    if(hours < 0 || hours > 23) return "Invalid input: hours should be in range of 0-23"
+    if(min < 0 || min > 59) return "Invalid input: minutes should be in range of 0-59"
+
+    if(hours < 12) return "AM"
+    return "PM"
+}
+
+// Take income and age, and check if eligible for tax (age > 18 and income > 5 L).
+
+function isEligibleForTax(income, age){
+    if(age < 0 || income < 0) return "Invalid input: please provide valid age and income"
+
+    if(age > 18 && income > 500000) return "ELIGIBLE"
+    return "NOT ELIGIBLE"
+}
+
+// Take two numbers and check if both are positive and their sum is less than 100.
+
+function isNumsPositiveLessThan100(num1, num2){
+    const isPositive = num1 > 0 && num2 > 0
+    const lessThan100 = (num1 + num2) < 100
+    
+    if(isPositive && lessThan100) return true
+    return false
+}
+
+// Take a single digit (0–9) and print its word form (“Zero” to “Nine”). 
+
+function converDigitintoWord(num){
+    if(num < 0 || num > 9) return "Invalid input: number range must be 0-9"
+
+    const words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"]
+
+    return words[num]   
+}
+
+//  Take a weekday number (1–7) and determine if it is a weekday or weekend. 
+
+function isWeekdayOrWeekend(num){
+    if(num < 1 || num > 7) return "Invalid input: number range must be 1-7"
+
+    if(num < 6) return "WEEKDAY"
+    return "WEEKEND"
+}
+
+// Take electricity units consumed and calculate the bill as per slabs (using if-else).
+
+function calculateElectricityBill(units){
+
+    let bill = 0
+
+    if(units <= 100)
+        bill = units * 5
+    else if (units <= 200)
+        bill = (100 * 5) + (units - 100) * 7
+    else 
+        bill = (100 * 5) + (100 * 7) + (units - 200) * 10
+    
+    return bill
+}
+
+//  Take a password string and check basic rules (length ≥ 8 and contains at least one digit).
+
+function isPasswordValid(password){
+    if(password.length < 8) return false
+    return /\d/.test(password) 
+}
+
+//  Creative / Tricky Logical Scenarios
+
+
+
