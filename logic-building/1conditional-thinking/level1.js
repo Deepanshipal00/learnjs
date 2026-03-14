@@ -684,5 +684,62 @@ function isPasswordValid(password){
 
 //  Creative / Tricky Logical Scenarios
 
+// Take coordinates (x, y) and check if the point lies on the X-axis, Y-axis, or at the origin. 
 
+function checkAxisPosition(x, y){
+    if(x === 0 && y === 0) return "ORIGIN"
+    if(x === 0) return "Y-axis"
+    if(y === 0) return "X-axis"
+    return "QUADRANT"
+}
+
+// Take three numbers and check if they can form a Pythagorean triplet.
+/*
+number should be distinct and greater than 0
+*/
+
+function isPythagoreanTriplet(num1, num2, num3){
+    if(num1 < 1 || num2 < 1 || num3 < 1) throw new Error("Sides should be greater that 0");
+
+    if(num1 === num2 || num2 === num3 || num3 === num1) throw new Error("Sides should not be equal")
+
+    const largest = Math.max(num1, num2, num3)
+    
+    if(largest ** 2 === ((num1 ** 2) + (num2 ** 2) + (num3 ** 2)) - largest ** 2 )
+        return true
+    return false
+}
+
+// Take day and month and check if it forms a valid calendar date (ignoring leap years). 
+
+function isValidCalendarDate(day, month){
+    if(day < 1 || day > 31) throw new Error("Invalid day")
+
+    const monthName = month.toLowerCase()
+    if(!months.includes(monthName)) throw new Error("Invalid Month")
+
+    const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    const months = ['january', 'february', 'march','april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+    const monthIndex = months.indexOf(monthName)
+
+    return day <= days[monthIndex]
+}
+
+// Take time (hours and minutes) and print the smaller angle between the hour and minute hands
+
+function clockHandsAngle(hours, min){
+    if(hours < 1 || hours > 12) throw new Error("Invalid Hour")
+    if(min < 1 || min > 59) throw new Error("Invalid Minutes")
+    
+    const hourAngle = (hours % 12) * 30 + min * 0.5
+    const minAngle = min * 6
+
+    const angle = Math.abs(hourAngle - minAngle)
+
+    return Math.min(angle, 360 - angle)
+}
+
+console.log(clockHandsAngle(11, 30));
+
+//  Take three numbers and check if they are in arithmetic progression.
 
