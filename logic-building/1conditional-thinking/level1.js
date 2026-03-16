@@ -743,3 +743,66 @@ console.log(clockHandsAngle(11, 30));
 
 //  Take three numbers and check if they are in arithmetic progression.
 
+
+function isArithmeticProgression(num1, num2, num3){
+    return 2 * num2 === num3 - num1
+}
+
+//  Take three numbers and check if they are in geometric progression. 
+
+function isGeometricProgression(num1, num2, num3){
+    return num2 * num2  === num1 * num2
+}
+
+// Take a 3-digit number and check if the sum of the first and last digit equals the middle digit.
+
+function isMidEqualsToFirstLast(num1, num2, num3){
+    return num2 === num1 + num3
+}
+
+
+// Take an integer (1–9999) and check if the sum of its digits is greater than the product of its digits. 
+
+function isSumGreaterThanProduct(num){
+    if(num < 1 || num > 10000) throw new Error("Invalid input: numbers range must be 1 - 9999")
+
+    let sum = 0
+    let product = 1
+
+    let temp = num
+
+    while (temp > 0){
+        const digit = temp % 10
+        sum += digit
+        product *= digit
+        temp = Math.floor(temp/10)
+    }
+
+    return sum > product
+}
+
+// Take two dates (day and month) and determine which one comes first in the calendar.
+
+function whichDateComesFirst(day1, month1, day2, month2){
+    if(day1 < 1 || day1 > 31 || day2 < 1 || day2 > 31) throw new Error("Invalid day")
+
+    month1 = month1.toLowerCase()
+    month2 = month2.toLowerCase()
+    
+    if(!months.includes(month1) || !months.includes(month2)) throw new Error("Invalid Month")
+
+    const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    const months = ['january', 'february', 'march','april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
+    
+}
+
+
+//  Take a year and print the corresponding century (e.g., “19th century”, “20th century”)
+
+function findCenturyByYear(year){
+    if(year < 1000 || year > 9999) throw new Error("Invalid Year")
+
+    const century = Math.floor(year / 100)
+
+    return `${century}th Century`
+}
