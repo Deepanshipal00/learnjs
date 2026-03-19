@@ -716,12 +716,12 @@ function isValidCalendarDate(day, month){
     if(day < 1 || day > 31) throw new Error("Invalid day")
 
     const monthName = month.toLowerCase()
-    if(!months.includes(monthName)) throw new Error("Invalid Month")
-
+    
     const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     const months = ['january', 'february', 'march','april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
     const monthIndex = months.indexOf(monthName)
-
+    
+    if(!months.includes(monthName)) throw new Error("Invalid Month")
     return day <= days[monthIndex]
 }
 
@@ -729,7 +729,7 @@ function isValidCalendarDate(day, month){
 
 function clockHandsAngle(hours, min){
     if(hours < 1 || hours > 12) throw new Error("Invalid Hour")
-    if(min < 1 || min > 59) throw new Error("Invalid Minutes")
+    if(min < 0 || min > 59) throw new Error("Invalid Minutes")
     
     const hourAngle = (hours % 12) * 30 + min * 0.5
     const minAngle = min * 6
@@ -745,19 +745,26 @@ console.log(clockHandsAngle(11, 30));
 
 
 function isArithmeticProgression(num1, num2, num3){
-    return 2 * num2 === num3 - num1
+    return 2 * num2 === num3 + num1
 }
 
 //  Take three numbers and check if they are in geometric progression. 
 
 function isGeometricProgression(num1, num2, num3){
-    return num2 * num2  === num1 * num2
+    return num2 ** 2  === num1 * num3
 }
 
 // Take a 3-digit number and check if the sum of the first and last digit equals the middle digit.
 
-function isMidEqualsToFirstLast(num1, num2, num3){
-    return num2 === num1 + num3
+function isMidEqualsToFirstLast(num){
+    if(num < 100 || num > 999) throw new Error("Invalid input: provide three digit number")
+    
+    const digit1 = Math.floor(num/100)
+    const digit2 = Math.floor((num%100)/10)
+    const digit3 = num % 10
+
+    return digit2 === digit1 + digit3
+    
 }
 
 
@@ -789,12 +796,24 @@ function whichDateComesFirst(day1, month1, day2, month2){
     month1 = month1.toLowerCase()
     month2 = month2.toLowerCase()
     
-    if(!months.includes(month1) || !months.includes(month2)) throw new Error("Invalid Month")
-
-    const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    const days = [31,28,31,30,31,30,31,31,30,31,30,31]
     const months = ['january', 'february', 'march','april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
-    
+
+    const m1 = months.indexOf(month1)
+    const m2 = months.indexOf(month2)
+
+    if(m1 === -1 || m2 === -1) throw new Error("Invalid Month")
+    if(day1 < 1 || day1 > days[m1] || day2 < 1 || day2 > days[m2]) throw new Error("Invalid Day")
+
+    if(m1 !== m2){
+        return m1 < m2 ? `${day1} ${month1}` : `${day2} ${month2}`
+    }
+    else{
+        return day1 < day2 ? `${day1} ${month1}` : `${day2} ${month2}`
+    }
 }
+
+console.log(whichDateComesFirst(12, "january", 30, "january"))
 
 
 //  Take a year and print the corresponding century (e.g., “19th century”, “20th century”)
@@ -802,7 +821,7 @@ function whichDateComesFirst(day1, month1, day2, month2){
 function findCenturyByYear(year){
     if(year < 1000 || year > 9999) throw new Error("Invalid Year")
 
-    const century = Math.floor(year / 100)
+    const century = Math.ceil(year / 100)
 
     return `${century}th Century`
 }
