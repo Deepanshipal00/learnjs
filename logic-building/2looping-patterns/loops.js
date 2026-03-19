@@ -95,6 +95,7 @@ function factorialOfNum(num){
 // Print the product of digits of a given number.
 
 function productOfDigits(num){
+    if(num === 0) return 0
     let product = 1
 
     let temp = num
