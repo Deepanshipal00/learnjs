@@ -74,7 +74,7 @@ function sumofAllEvens(num){
 
 function sumOfAllOdds(num){
     const k = num / 2
-    const sum = k ** k
+    const sum = k * k
 
     return sum
 }
@@ -110,3 +110,180 @@ function productOfDigits(num){
 }
 
 console.log(productOfDigits(117))
+
+// Number-based looping logic
+
+// Count the number of digits in a given number.
+
+
+function countDigitsInNum(num){
+    let count = 0
+
+    let temp = num
+    while(temp > 0){
+        count++
+        temp = Math.floor(temp/10)
+    }
+    return count
+}
+
+console.log(countDigitsInNum(120))
+
+
+// Print the reverse of a given number
+
+
+function printReverseNum(num){
+    let reverseNum = 0
+
+    while(num > 0){
+        reverseNum = (reverseNum * 10) + (num % 10)
+        num = Math.floor(num/10)
+    }
+    return reverseNum;
+}
+
+console.log(printReverseNum(1234))
+
+// Check if a number is a palindrome
+
+function isPalindrome(num){
+    let reverseNum = 0
+
+    let temp = num
+    while(temp > 0){
+        reverseNum = (reverseNum * 10) + (temp % 10)
+        temp = Math.floor(temp/10)
+    }
+
+    return reverseNum == num
+}
+
+console.log(isPalindrome(12321))
+
+
+// Find the sum of digits of a number
+
+function sumOfDigits(num){
+    let sum = 0
+    let temp = num
+
+    while(temp > 0){
+        sum += temp % 10
+        temp = Math.floor(temp/10)
+    }
+    return sum
+}
+
+console.log(sumOfDigits(1234))
+
+// Check if a number is armstrong number
+
+function isArmstrongNumber(num){
+    let count = num.toString().length
+    let sum = 0
+
+    let temp = num
+    while(temp > 0){
+        sum += (temp % 10) ** count
+        temp = Math.floor(temp/10)
+    }
+
+    return sum == num
+}
+
+console.log(isArmstrongNumber(153))
+
+// Check if a number is a perfect number
+
+function isPerfectNumber(num){
+    let sum = 0
+
+    for(let i = 1; i <= num/2; i++){
+        if(num % i === 0){
+            sum += i
+        }
+    }
+    return sum == num
+}
+
+console.log(isPerfectNumber(28))
+
+// Print all prime numbers between 1 and 100
+
+function printPrimeNums1To100(){
+    let primeNumbers = []
+    let count = 0
+
+    for(let i = 2; i <= 100; i++){
+        for(let j = 1; j <= i/2; j++){
+            if(i % j == 0){
+                count++
+            }
+        }
+        if(count == 1) primeNumbers.push(i)
+        count = 0
+    }
+
+    return primeNumbers
+}
+
+console.log(printPrimeNums1To100())
+
+
+// Check if a number is prime or not.
+
+function isPrime(num){
+    let count = 0
+
+    for(let i = 1; i <= num/2; i++){
+        if(num % i == 0){
+            count++
+        }
+    }
+
+    return count == 1
+}
+
+console.log(isPrime(13))
+
+// Print Fibonacci series up to n terms
+
+ function printFibonacciSeries(n){
+    let a = 0
+    let b = 1
+    let series =[]
+
+    for(let i = 0; i < n; i++){
+        series.push(a)
+
+        let next = a + b
+        a = b
+        b = next
+    }
+
+    return series
+
+ }
+
+ console.log(printFibonacciSeries(5))
+
+//  Print sum of first n terms of Fibonacci series.
+
+function sumFibonacciNumbers(num){
+    let a = 0
+    let b = 1
+    let sum = 0
+
+    for(let i = 0; i < num; i++){
+        sum += a
+
+        let next = a + b;
+        a = b
+        b = next
+    }
+
+    return sum
+}
+
+console.log(sumFibonacciNumbers(5))
