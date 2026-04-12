@@ -287,3 +287,619 @@ function sumFibonacciNumbers(num){
 }
 
 console.log(sumFibonacciNumbers(5))
+
+
+//  Mathamatical and Logical Patterns
+
+// Print the square of a number form 1 to 10
+
+function printSquare1To10(){
+    let squares = []
+
+    for(let i = 1; i <= 10; i++){
+        squares.push(i ** 2)
+    }
+
+    return squares
+}
+
+console.log(printSquare1To10())
+
+// Print the square of a number form 1 to 10
+
+function printCubes1To10(){
+    let cubes = []
+
+    for(let i = 1; i <=10; i++){
+        cubes.push(i ** 3)
+    }
+
+    return cubes
+}
+
+console.log(printCubes1To10())
+
+// Print all number between a and b divisible by 7
+
+function numbersBetweenDivisibleBy7(a, b){
+    if(a > b) throw new Error("A should be lesser")
+
+    let numbersDivisibleBy7 = []
+
+    for(let i = a; i <= b; i++){
+        if(i % 7 == 0) numbersDivisibleBy7.push(i)
+    }
+
+    return numbersDivisibleBy7
+}
+
+console.log(numbersBetweenDivisibleBy7(40, 60))
+
+// Find HCF (GCD) of two numbers using loops
+
+/*
+Heighest common factor of two numbers 
+8 - 1, 2, 4, 8
+16 - 1, 2, 4, 8, 16
+common - 1, 2, 4, 8 
+largest - 8
+*/
+
+function numbersHCF(num1, num2){
+
+    const num1Factors = []
+    const num2Factors = []
+
+    for(let i = 1; i <= num1; i++){
+        if(num1 % i === 0) num1Factors.push(i)
+    }
+
+    for(let i = 1; i <= num2; i++){
+        if(num2 % i === 0) num2Factors.push(i)
+    }
+
+    const common = num1Factors.filter(value => num2Factors.includes(value))
+
+    return Math.max(...common)
+    
+}
+
+// hcf(a, b) = hcf(b, a % b)
+/*
+HCF(18,12)
+HCF(12,6)
+HCF(6,0)
+Answer = 6
+*/
+
+function numsHCF(num1, num2){
+    while(num2 !== 0){
+        let temp = num2
+        num2 = num1 % num2
+        num1 = temp
+    }
+
+    return num1
+}
+
+console.log(numsHCF(32, 12))
+
+// Find LCM of two numbers using loops
+
+/*
+Factor1 
+Factor2
+common
+multipy them
+
+or find HCF and divide by multiplication of both numbers
+*/
+
+function findLCM(num1, num2){
+
+    let a = num1
+    let b = num2
+
+      while(b !== 0){
+        let temp = b
+        b = a % b
+        a = temp           
+      }
+
+    return (num1 * num2) / a
+}
+
+console.log(findLCM(12, 18))
+
+// Print all factors of a given number
+
+function numFactors(num){
+    let factors = []
+
+    for(let i = 1; i <= num; i++){
+        if(num % i === 0) factors.push(i)
+    }
+
+    return factors
+}
+
+function factors(num){
+    let factors = []
+
+    for(let i = 1; i <= Math.sqrt(num); i++){
+        if(num % i === 0){
+            factors.push(i)
+             if( i !== num/i){
+                factors.push(num/i)
+             }
+        }
+    }
+
+    return factors.sort((a,b) => a-b)
+}
+
+console.log(factors(100))
+
+// Sum of all factors of a number
+
+function sumOfFactors(num){
+    let sum = 0
+
+    for(let i = 1; i <= Math.sqrt(num); i++){
+        if(num % i === 0){
+            sum += i
+
+            if( i !== num / i){
+                sum += num/i
+            }
+        }
+    }
+
+    return sum
+
+}
+
+console.log(sumOfFactors(100))
+
+// Check if a number is a strong number
+/*
+Numbers
+factorial
+sum
+*/
+
+function isStrongNumber(num){
+    let sum = 0;
+
+    let temp = num
+    while(temp > 0){
+        let digit = temp % 10
+        let factorial = 1
+        for(let i = digit; i > 0; i--){
+            factorial *= i
+        }
+        sum += factorial
+        temp = Math.floor(temp/10)
+    }
+
+    return sum === num
+}
+
+console.log(isStrongNumber(145))
+
+
+// Print first n terms of an arithmetic progression (a, d)
+
+function printAP(a, d, n){
+    let nums = []
+
+    for(let i = 0; i < n; i++){
+        nums.push(a + (i * d)) 
+    }
+
+    return nums
+}
+
+console.log(printAP(2, 3, 5))
+
+function printGP(a, r, n){
+    let nums = []
+
+    for(i = 0; i < n; i++){
+        nums.push(a * (r ** i))
+    }
+
+    return nums
+}
+
+console.log(printGP(2, 3, 5))
+
+// Star Patterns 
+
+// Print n stars on the same line
+
+function printNStars(n){
+    let stars = ""
+    for(let i = 1; i <= n; i++){
+        stars += "*"
+    }
+
+    return stars
+}
+
+// console.log(printNStars(10))
+
+// Print Square of Stars (n x n Stars)
+
+function printSquareOfStars(n){
+    for(let i = 1; i <= n; i++){
+        let row = ""
+        for(let j = 1; j <= n; j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+}
+
+printSquareOfStars(5)
+
+// Print an increasing Triangle of stars
+
+function increasingTriangle(n){
+    for(let i = 1; i <= n; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+}
+
+increasingTriangle(5)
+
+function increasingRightTriangle(n){
+    for(let i = 1; i <= n; i++){
+        let row = ""
+
+        for(let j = n-i; j >= 1; j--){
+            row += " "
+        }
+
+        for(let k = 1; k <= i; k++){
+            row += "*"
+        }
+
+        console.log(row)
+    }
+}
+
+// increasingRightTriangle(6)
+
+//  Print Stars in Even Numbers (2, 4, 6, 8, 10)
+
+function printEvenNumStars(limit){
+
+    for(let i = 2; i <= limit; i += 2){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+}
+
+printEvenNumStars(10)
+
+function printOddNumStars(limit){
+
+    for(let i = 1; i <= limit; i += 2){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+}
+
+printOddNumStars(11)
+
+function centeredPyramid(limit){
+    for(let i = 0; i < limit; i++){
+        let row = ""
+        for(let j = limit - 1 - i; j > 0; j--){
+            row += " "
+        }
+        for(let k = 1; k <= 2*i + 1; k++){
+            row += "*"
+        }
+
+        console.log(row)
+    }
+}
+
+centeredPyramid(5)
+
+function starAndBPyramid(limit){
+    for(let i = 0; i < limit; i++){
+        let row = ""
+        for(let j = limit - 1 - i; j > 0; j--){
+            row += "b"
+        }
+        for(let k = 1; k <= 2*i + 1; k++){
+            if(k % 2 == 0){
+                row += "b"
+            }
+            else row += "*"
+        }
+        console.log(row)
+    }
+}
+
+starAndBPyramid(5)
+
+function starAndSpacePyramid(limit){
+    for(let i = 0; i < limit; i++){
+        let row = ""
+        for(let j = limit - 1 - i; j > 0; j--){
+            row += " "
+        }
+        for(let k = 1; k <= 2*i + 1; k++){
+            if(k % 2 == 0){
+                row += " "
+            }
+            else row += "*"
+        }
+        console.log(row)
+    }
+}
+
+function numsIncreasingSeqPyramid(limit){
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += j
+        }
+        console.log(row)
+    }
+}
+
+numsIncreasingSeqPyramid(5)
+
+function numsRepetedSeqPyramid(limit){
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += i
+        }
+
+        console.log(row)
+    }
+}
+
+numsRepetedSeqPyramid(5)
+
+function numsSeqPyramid(limit){
+    let num = 1
+    for(let i = 1; i <= limit; i++){
+        row = ""
+        for(let j = 1; j <= i; j++){
+            row += num + " "
+            num++
+        }
+        console.log(row)
+    }
+}
+
+numsSeqPyramid(5)
+
+function nums9SeqPyramid(limit){
+    let num = 1
+    for(let i = 1; i <= limit; i++){
+        row = ""
+        for(let j = 1; j <= i; j++){
+            row += num % 10 + " "
+            num++
+        }
+        console.log(row)
+    }
+}
+
+nums9SeqPyramid(7)
+
+function binaryPyramid(limit){
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += (i + j) % 2 + " "
+        }
+        console.log(row)
+    }
+}
+
+binaryPyramid(5)
+
+function alphabetTriangle(limit){
+    let alphabet = "A"
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += alphabet + " "
+            alphabet = String.fromCharCode(alphabet.charCodeAt(0) + 1)
+        }
+        console.log(row)
+    }
+}
+
+alphabetTriangle(5)
+
+function repeatAlphabetTriangle(limit){
+    let alphabet = "A"
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += alphabet + " "
+        }
+        alphabet = String.fromCharCode(alphabet.charCodeAt(0) + 1)
+        console.log(row)
+    }
+}
+
+repeatAlphabetTriangle(5)
+
+
+function alphabetSeqTriangle(limit){
+    for(let i = 1; i <= limit; i++){
+        let alphabet = "A"
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += alphabet + " "
+            alphabet = String.fromCharCode(alphabet.charCodeAt(0) + 1)   
+        }
+        console.log(row)
+    }
+}
+
+alphabetSeqTriangle(5)
+
+function alphabetPyramid(limit){
+    let alphabet = "A"
+    for(let i = 0; i < limit; i++){
+        let row = ""
+        for(let j = limit - 1 - i; j > 0; j--){
+            row += " "
+        }
+        for(let k = 1; k <= 2*i + 1; k++){
+            row += alphabet
+            alphabet = String.fromCharCode(alphabet.charCodeAt(0) + 1)  
+        }
+        console.log(row)
+    }
+}
+
+alphabetPyramid(5)
+
+function numbersTriangle(limit){
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += j
+        }
+        console.log(row)
+    }
+}
+
+numbersTriangle(5)
+
+function numbersPyramid(limit){
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= limit-i; j++){
+            row += " "
+        }
+
+        for(let j = 1; j <= i ; j++){
+            row += j
+        }
+
+        for(let j = i - 1; j >= 1; j--){
+            row += j
+        }
+
+        console.log(row)
+    }
+}
+
+numbersPyramid(5)
+
+function pyramid1(limit){
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+
+    for(let i = 1; i <= limit - 1; i++){
+        let row = ""
+        for(let j = limit - i; j >= 1; j--){
+            row += "*"
+        }
+        console.log(row)
+    }
+}
+
+pyramid1(5)
+
+function pyramid2(limit){
+    for(let i = 1; i <= limit; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+
+    for(let i = 0; i < limit; i++){
+        let row = ""
+        for(let j = limit - i; j >= 1; j--){
+            row += "*"
+        }
+        console.log(row)
+    }
+
+}
+
+pyramid2(5)
+
+function diamond(limit){
+    // first half
+
+    for(let i = 0; i < limit; i++){
+        let row = ""
+        for(let j = limit - i - 1; j >= 1; j--){
+            row += " "
+        }
+        for(let j = 1; j <= 2*i + 1; j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+
+    // sencond half
+
+    for(let i = limit -1; i >= 1; i--){
+        let row = ""
+        for(let j = limit; j > i; j--){
+            row += " "
+        }
+        for(let j = 1; j <= (2*i - 1); j++){
+            row += "*"
+        }
+        console.log(row)
+    }
+
+}
+
+diamond(5)
+
+function numPatternPyramid(limit){
+    for(let i = 1; i <= limit; i++){
+        // spaces
+        let row = ""
+        for(let j = limit - i; j >= 1; j--){
+            row += " "
+        }
+
+        for(let j = 5; j > 5 - i; j--){
+            row += j
+        }
+
+        for(let j = 5 - i + 1; j <= 5; j++){
+            row += j
+        }
+        console.log(row)
+    }
+}
+
+numPatternPyramid(5)
