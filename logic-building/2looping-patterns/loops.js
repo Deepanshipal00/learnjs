@@ -903,3 +903,201 @@ function numPatternPyramid(limit){
 }
 
 numPatternPyramid(5)
+
+
+// Print all numbers whose sum of digits is even (1–100)
+
+function numsOfEvenSumDigits(){
+    let num = []
+
+    for(let i = 1; i <= 100; i++){
+        let temp = i;
+        let sum = 0
+        while(temp > 0){
+            let digit = temp % 10
+            sum += digit
+            temp = Math.floor(temp/10)
+        }
+        if (sum % 2 === 0 ) num.push(i)
+    }
+
+    return num
+}
+
+
+console.log(numsOfEvenSumDigits())
+
+
+// Count how many numbers between 1–500 are divisible by 7 but not by 5.
+
+function numDivideBy7ButNotBy5(){
+    let count = 0
+
+    for(let i = 7; i <= 500; i += 7){
+        if(i % 5 !== 0) count++
+    }
+
+    return count
+}
+
+console.log(numDivideBy7ButNotBy5())
+
+// Print all numbers that are palindromes between 1–500.
+
+function palindromes(){
+    let palindromes = []
+
+    for(let i = 1; i <= 500; i++){
+        let temp = i
+        let reverse = 0
+        while(temp > 0){
+            reverse = (reverse * 10) + (temp % 10)
+            temp = Math.floor(temp/10)
+        }
+        if(reverse === i) palindromes.push(i)
+    }
+
+    return palindromes
+}
+
+console.log(palindromes())
+
+// Print numbers between 1–100 whose digits add up to a multiple of 3.
+
+function digitsSumMulipleOF3(){
+    let numbers = []
+
+    for(let i = 1; i <= 100; i++){
+        let sum = 0
+        let temp = i
+        while(temp > 0){
+            let digit = temp % 10
+            sum += digit
+            temp = Math.floor(temp/10)
+        }
+        if(sum % 3 === 0) numbers.push(i)
+    }
+
+    return numbers
+}
+
+console.log(digitsSumMulipleOF3())
+
+// Find the smallest and largest digit in a given number.
+
+function findSmallestAndLargest(num){
+    let largest = -Infinity
+    let smallest = Infinity
+
+    while(num > 0){
+        let digit = num % 10
+
+        largest = Math.max(largest, digit)
+        smallest = Math.min(smallest, digit)
+        
+        num = Math.floor(num/10)
+    }
+
+    return {largest, smallest}
+}
+
+console.log(findSmallestAndLargest(2483))
+
+// Print all numbers from 1–n whose binary representation has an even number of 1s.
+
+
+function printNumbersWithEvenBinaryOnes(n){
+    let numbers = []
+    for(let i = 1; i <= n; i++){
+        let count = 0
+        let temp = i
+        while(temp > 0){
+            if(temp % 2 === 1) count++
+            temp = Math.floor(temp/2)
+        }
+        if(count % 2 === 0) numbers.push(i)
+    }
+
+    return numbers
+}
+
+console.log(printNumbersWithEvenBinaryOnes(24))
+
+// Print a pattern where each row i prints i*i.
+
+/*
+1
+4 4
+9 9 9
+16 16 16 16
+25 25 25 25 25
+*/
+
+function printNumberSquarePattern(num){
+    for(let i = 1; i <= num; i++){
+        let row = ""
+        for(let j = 1; j <= i; j++){
+            row += i*i + " "
+        }
+        console.log(row)
+    }
+}
+
+printNumberSquarePattern(5)
+
+// Print factorial of each number from 1 to n.
+
+
+function printNumbersFactorial(num){
+    let factorials = []
+    for(let i = 1; i <= num; i++){
+        let factorial = 1
+        for(let j = i; j >= 1; j--){
+            factorial *= j
+        }
+        factorials.push(factorial)
+    }
+    return factorials
+}
+
+console.log(printNumbersFactorial(5))
+
+// Print the sum of all odd digits and even digits separately in a number
+
+function seperateSumOfOddAndEvenDigitsInNum(num){
+    let oddSum = 0
+    let evenSum = 0
+
+    while(num > 0){
+        let digit = num % 10
+        if(digit % 2 === 0){
+            evenSum += digit
+        } else{
+            oddSum += digit
+        }
+        num = Math.floor(num/10)
+    }
+    return {oddSum, evenSum}
+}
+
+console.log(seperateSumOfOddAndEvenDigitsInNum(2345))
+
+// Take 5 numbers as input. If the user enters 0, skip it using continue. At the end, print
+// the sum of all non-zero numbers entered.
+
+function printSumOfNumbers(...numbers){
+    if(numbers.length !== 5){
+        return "Please enter exactly 5 numbers"
+    }
+    
+    let sum = 0
+
+    for(let num of numbers){
+        if(num === 0 ) continue
+        sum += num
+    }
+
+    return sum
+}
+
+console.log(printSumOfNumbers(11, 2, 3, 4, 0))
